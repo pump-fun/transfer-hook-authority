@@ -1,14 +1,26 @@
 [workspace]
+# Defines the projects included in this monorepo/workspace.
 members = [
     "programs/*"
 ]
+# Specifies the modern Cargo feature resolver (version 2).
 resolver = "2"
 
+# --- Release Profile for Solana Programs (Maximum Optimization) ---
 [profile.release]
+# VITAL SECURITY: Checks for integer overflow/underflow at runtime.
 overflow-checks = true
+# Link Time Optimization: Compiles all code into a single unit for maximum performance/size reduction.
 lto = "fat"
+# Code Generation Units: Set to 1 for best final optimization, sacrificing build speed.
 codegen-units = 1
+
+# --- Build Override for Dependencies ---
+# This ensures that all dependencies are compiled with the same stringent optimization settings.
 [profile.release.build-override]
+# Optimization Level 3: A standard optimization level.
 opt-level = 3
+# Non-incremental build: Ensures clean, reliable builds, especially for production.
 incremental = false
+# Code Generation Units: Same as above for consistent optimization.
 codegen-units = 1
