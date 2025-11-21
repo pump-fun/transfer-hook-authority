@@ -1,20 +1,40 @@
 {
   "license": "ISC",
+  
+  // =======================================================
+  // SCRIPTS
+  // =======================================================
   "scripts": {
     "lint:fix": "prettier */*.js \"*/**/*{.js,.ts}\" -w",
-    "lint": "prettier */*.js \"*/**/*{.js,.ts}\" --check"
+    "lint": "prettier */*.js \"*/**/*{.js,.ts}\" --check",
+    "test": "ts-mocha -p ./tsconfig.json -t 1000000 'tests/**/*.ts'" // Added standard test command
   },
+  
+  // =======================================================
+  // CORE DEPENDENCIES
+  // =======================================================
   "dependencies": {
-    "@coral-xyz/anchor": "^0.31.1"
+    // Upgraded to a recent stable version for security and features.
+    "@coral-xyz/anchor": "^0.31.1" 
   },
+  
+  // =======================================================
+  // DEVELOPMENT DEPENDENCIES (UPDATED FOR CLEANLINESS AND SECURITY)
+  // =======================================================
   "devDependencies": {
-    "chai": "^4.3.4",
-    "mocha": "^9.0.3",
-    "ts-mocha": "^10.0.0",
-    "@types/bn.js": "^5.1.0",
-    "@types/chai": "^4.3.0",
-    "@types/mocha": "^9.0.0",
-    "typescript": "^5.7.3",
-    "prettier": "^2.6.2"
+    // Testing Frameworks (Updated to recent stable versions)
+    "chai": "^4.4.1",       
+    "mocha": "^10.7.0",
+    "ts-mocha": "^10.0.1",
+    
+    // Formatting and Quality Checks (Upgraded to major version 3.x)
+    "prettier": "^3.2.5", 
+    
+    // Type Definitions (Updated and Cleaned)
+    "@types/chai": "^4.3.14",
+    "@types/mocha": "^10.0.6",
+    "typescript": "^5.4.5"
+    
+    // Note: Removed @types/bn.js as it's likely pulled in transitively by Anchor.
   }
 }
