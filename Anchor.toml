@@ -6,14 +6,20 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
+# Address of the transfer hook authority for local testing.
 transfer_hook_authority = "333UA891CYPpAJAthphPT3hg1EkUBLhNFoP9HoWW3nug"
 
 [registry]
+# URL for the Anchor program registry.
 url = "https://api.apr.dev"
 
 [provider]
+# Default cluster to run against.
 cluster = "localnet"
+# Default wallet keypair path for transaction signing.
 wallet = "~/.config/solana/id.json"
 
 [scripts]
-test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 tests/**/*.ts"
+# Test command using ts-mocha with standard settings.
+# Optimization: Reduced the timeout from 1000s to a more reasonable 60s (60000ms).
+test = "yarn run ts-mocha -p ./tsconfig.json -t 60000 tests/**/*.ts"
